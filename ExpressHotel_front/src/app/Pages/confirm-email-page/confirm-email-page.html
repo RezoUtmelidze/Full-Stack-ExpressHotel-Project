@@ -1,0 +1,41 @@
+<app-header></app-header>
+
+<main class="ConfirmContainer">
+  <section class="ConfirmCard">
+    <h1>Confirm Email</h1>
+    <p class="Subtitle">
+      Verify your email address to enable wallet top-ups and room reservations.
+    </p>
+
+    <form class="ConfirmForm" (ngSubmit)="confirm()">
+      <label>
+        User ID
+        <input
+          type="text"
+          name="userId"
+          [ngModel]="userId()"
+          (ngModelChange)="userId.set($event)"
+          required
+        />
+      </label>
+      <label>
+        Confirmation token
+        <input
+          type="text"
+          name="token"
+          [ngModel]="token()"
+          (ngModelChange)="token.set($event)"
+          required
+        />
+      </label>
+      <button type="submit" [disabled]="isSubmitting()">
+        {{ isSubmitting() ? 'Confirming…' : 'Confirm Email' }}
+      </button>
+    </form>
+
+    <p class="SuccessMsg" *ngIf="successMessage()">
+      {{ successMessage() }} <a routerLink="/">Browse rooms</a>
+    </p>
+    <p class="ErrorMsg" *ngIf="errorMessage()" role="alert">{{ errorMessage() }}</p>
+  </section>
+</main>

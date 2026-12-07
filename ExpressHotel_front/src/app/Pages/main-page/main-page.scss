@@ -1,0 +1,641 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #F3EEE3;
+}
+
+.main-content {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 20px;
+}
+
+.Filters {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 265px;
+  position: sticky;
+  top: 72px;
+}
+
+.FilterToggle {
+  display: none;
+}
+
+input[type='checkbox'] {
+  appearance: none;
+  background: #fff;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #38475a;
+  border-radius: 4px;
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+  flex-shrink: 0;
+  transition: 0.2s;
+
+  &:checked {
+    background: #C9A24B;
+
+    &::before {
+      content: '✓';
+      color: #142B44;
+      font-weight: 700;
+      font-size: 12px;
+    }
+  }
+}
+
+.Budget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #E8DCC4;
+  border-radius: 15px 15px 0 0;
+  border: 1px solid #B08D57;
+  border-bottom: none;
+
+  h2 {
+    margin: 0;
+    font-size: 15px;
+    color: #1B2A41;
+  }
+}
+
+.OtherFilters {
+  background: #5e8ba5;
+  border-radius: 0 0 15px 15px;
+  border: 1px solid #142B44;
+  border-top: 2px dotted #142B44;
+  padding: 12px;
+
+  h2 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: #fff;
+  }
+}
+
+.FilterOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.CheckboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.StackLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #f3eee3;
+
+  input,
+  select {
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid #142B44;
+    background: #F3EEE3;
+    color: #1B2A41;
+    font-size: 13px;
+  }
+}
+
+.FilterActions {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+
+  button {
+    flex: 1;
+    padding: 8px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .ApplyBtn {
+    background: #C9A24B;
+    color: #142B44;
+  }
+
+  .ResetBtn {
+    background: #F3EEE3;
+    color: #1B2A41;
+  }
+}
+
+.Slider-Track {
+  background: #B08D57;
+  grid-area: 1 / 1;
+  height: 2px;
+  width: 100%;
+}
+
+.dual-slider {
+  display: grid;
+  align-items: center;
+  width: 90%;
+
+  input[type='range'] {
+    grid-area: 1 / 1;
+    width: 100%;
+    margin: 0;
+    background: transparent;
+    pointer-events: none;
+    appearance: none;
+    -webkit-appearance: none;
+    z-index: 2;
+
+    &::-webkit-slider-thumb {
+      pointer-events: auto;
+      -webkit-appearance: none;
+      height: 16px;
+      width: 16px;
+      border-radius: 50%;
+      background: white;
+      border: 1px solid #B08D57;
+      cursor: pointer;
+    }
+
+    &::-moz-range-thumb {
+      pointer-events: auto;
+      height: 16px;
+      width: 16px;
+      border-radius: 50%;
+      background: #B08D57;
+      cursor: pointer;
+    }
+  }
+}
+
+.manual-inputs {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  width: 90%;
+
+  input {
+    width: 64px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid #B08D57;
+    text-align: center;
+  }
+
+  div {
+    flex: 1;
+    border-top: 1.5px dashed #B08D57;
+  }
+}
+
+.RoomResults {
+  flex: 1;
+  min-width: 0;
+  color: #1B2A41;
+
+  h1 {
+    margin: 0 0 14px;
+  }
+}
+
+.HotelBanner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: #E8DCC4;
+  border: 1px solid #B08D57;
+
+  h1 {
+    margin: 0 0 4px;
+  }
+
+  p {
+    margin: 0;
+    color: #38475a;
+  }
+}
+
+.BookingBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #B08D57;
+  box-shadow: 0 2px 8px rgba(27, 42, 65, 0.08);
+}
+
+.DateInputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #1B2A41;
+
+    input {
+      padding: 6px 10px;
+      border: 1px solid #5A6B7D;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+  }
+}
+
+.BookingSummary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 14px;
+}
+
+.ReserveBtn {
+  padding: 9px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #2E6F95;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.SecondaryBtn {
+  padding: 8px 14px;
+  border: 1px solid #1B2A41;
+  border-radius: 8px;
+  background: #F3EEE3;
+  color: #1B2A41;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.RoomGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.RoomCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid #B08D57;
+  border-radius: 12px;
+  background: #E8DCC4;
+  box-shadow: 0 4px 10px rgba(27, 42, 65, 0.12);
+  transition: transform 0.15s, border-color 0.15s;
+
+  &.selected {
+    border: 2px solid #2E6F95;
+    background: #efe6d2;
+    transform: translateY(-2px);
+  }
+}
+
+.RoomCardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+
+  h2 {
+    margin: 0;
+    font-size: 18px;
+  }
+}
+
+.PriceTag {
+  font-weight: 700;
+  color: #142B44;
+  font-size: 14px;
+}
+
+.HotelMeta {
+  margin: 0;
+  font-size: 13px;
+  color: #38475a;
+}
+
+.RoomCardActions {
+  display: flex;
+  gap: 8px;
+
+  button {
+    flex: 1;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .SelectBtn {
+    border: 1px solid #2E6F95;
+    background: #fff;
+    color: #2E6F95;
+
+    &.active {
+      background: #2E6F95;
+      color: #fff;
+    }
+  }
+
+  .DetailsBtn {
+    border: 1px solid #5A6B7D;
+    background: #F3EEE3;
+    color: #1B2A41;
+  }
+}
+
+.Pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 22px;
+
+  button {
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1px solid #38475a;
+    background: #E8DCC4;
+    color: #1B2A41;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.BookingSuccess {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #d7f0df;
+  color: #174d31;
+  font-weight: 600;
+}
+
+.WalletPill {
+  padding: 5px 10px;
+  border: 1px solid #B08D57;
+  border-radius: 999px;
+  background: #E8DCC4;
+  font-size: 13px;
+}
+
+.WalletActionPill {
+  color: #1B2A41;
+  text-decoration: none;
+}
+
+.ReceiptCard {
+  margin-bottom: 16px;
+  padding: 16px 18px;
+  border: 1px solid #174d31;
+  border-radius: 12px;
+  background: #d7f0df;
+  color: #174d31;
+}
+
+.ReceiptHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+
+  h2 {
+    margin: 0 0 4px;
+  }
+}
+
+.RoomSearchError {
+  color: #762d2d;
+  font-weight: 600;
+}
+
+.ModalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 43, 68, 0.55);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 1500;
+}
+
+.ModalCard {
+  position: relative;
+  width: min(440px, 100%);
+  padding: 24px;
+  border-radius: 14px;
+  background: #F3EEE3;
+  border: 2px solid #B08D57;
+  color: #1B2A41;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+
+  h2 {
+    margin-top: 0;
+  }
+
+  .MutedId {
+    font-size: 12px;
+    color: #5A6B7D;
+    word-break: break-all;
+  }
+}
+
+.BookingModal {
+  width: min(560px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+.CheckoutDates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+.SelectedRoomList {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 8px;
+    background: #E8DCC4;
+    font-size: 14px;
+  }
+}
+
+.RemoveRoomBtn {
+  border: none;
+  background: transparent;
+  color: #8b2626;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.TotalsBox {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.WalletTopUpBox {
+  margin: 10px 0;
+  padding: 10px;
+  border: 1px dashed #2E6F95;
+  border-radius: 8px;
+  background: #E8DCC4;
+}
+
+.TopUpButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.TopUpButtons button,
+.CustomTopUp button {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: #2E6F95;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.CustomTopUp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+
+  input {
+    width: 120px;
+    min-width: 0;
+    padding: 6px 8px;
+    border: 1px solid #5A6B7D;
+    border-radius: 6px;
+  }
+}
+
+.TopUpButtons button:disabled,
+.CustomTopUp button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.CloseModal {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  border: none;
+  background: transparent;
+  font-size: 24px;
+  cursor: pointer;
+  color: #1B2A41;
+}
+
+.ModalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+@media only screen and (max-width: 767px) {
+  .main-content {
+    display: block;
+    padding: 12px;
+  }
+
+  .FilterToggle {
+    display: block;
+    position: sticky;
+    top: 60px;
+    z-index: 10;
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    border: 1px solid #38475a;
+    border-radius: 8px;
+    background: #5A6B7D;
+    color: #fff;
+    font-size: 16px;
+  }
+
+  .Filters {
+    display: none;
+    position: absolute;
+    top: 48px;
+    left: 12px;
+    z-index: 20;
+    width: min(300px, calc(100vw - 24px));
+    max-height: calc(100vh - 130px);
+    overflow-y: auto;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.2));
+
+    &.open {
+      display: flex;
+    }
+  }
+}

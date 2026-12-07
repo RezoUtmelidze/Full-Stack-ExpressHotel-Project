@@ -1,0 +1,99 @@
+<app-header></app-header>
+
+<main class="PageContainer">
+  <section class="Card" *ngIf="session()">
+    <h2>My Wallet</h2>
+    <p *ngIf="walletBalance() !== null">
+      Balance: <strong>{{ walletBalance() | currency }}</strong>
+    </p>
+    <p class="Subtitle" *ngIf="isLoadingBalance()">Loading wallet…</p>
+    <p class="ErrorMsg" *ngIf="balanceError()" role="alert">
+      {{ balanceError() }}
+      <a *ngIf="balanceNeedsEmailConfirmation()" routerLink="/confirm-email">Confirm Email</a>
+    </p>
+    <div class="WalletForm">
+      <button type="button" [disabled]="isToppingUp()" (click)="addFunds(100)">+$100</button>
+      <button type="button" [disabled]="isToppingUp()" (click)="addFunds(500)">+$500</button>
+      <label>
+        Custom amount
+        <input
+          type="number"
+          min="0.01"
+          step="0.01"
+          [ngModel]="topUpAmount()"
+          (ngModelChange)="topUpAmount.set($event)"
+        />
+      </label>
+      <button type="button" [disabled]="isToppingUp()" (click)="addFunds(topUpAmount())">
+        {{ isToppingUp() ? 'Adding…' : 'Add Funds' }}
+      </button>
+    </div>
+    <p class="SuccessMsg" *ngIf="walletMessage()">{{ walletMessage() }}</p>
+    <p class="ErrorMsg" *ngIf="walletError()" role="alert">
+      {{ walletError() }}
+      <a *ngIf="walletNeedsEmailConfirmation()" routerLink="/confirm-email">
+        Confirm Email
+      </a>
+    </p>
+  </section>
+
+  <section class="Card">
+    <div class="HeaderRow">
+      <div>
+        <h1>My Reservations</h1>
+        <p class="Subtitle">Your recent bookings and stay summaries.</p>
+      </div>
+      <div class="Actions">
+        <a routerLink="/" class="PrimaryLink">Browse Rooms</a>
+        <button *ngIf="bookings().length > 0" type="button" class="SecondaryBtn" (click)="clearHistory()">
+          Clear History
+        </button>
+      </div>
+    </div>
+
+    <p *ngIf="bookings().length === 0" class="EmptyState">
+      You haven't made any reservations yet.
+    </p>
+
+    <div class="BookingsGrid" *ngIf="bookings().length > 0">
+      <article class="BookingItem" *ngFor="let booking of bookings()">
+        <div class="BookingTop">
+          <h2>{{ booking.hotelName }}</h2>
+          <span class="Badge">{{ booking.nights }} night(s)</span>
+        </div>
+        <p><strong>Check-in:</strong> {{ booking.checkInDate }}</p>
+        <p><strong>Check-out:</strong> {{ booking.checkOutDate }}</p>
+        <p><strong>Rooms:</strong> {{ booking.roomIds.length }}</p>
+        <p><strong>Total:</strong> {{ booking.estimatedTotal | currency }}</p>
+        <p class="Timestamp">Booked {{ booking.createdAt | date: 'medium' }}</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="Card" *ngIf="session() as user">
+    <h2>Email Confirmation</h2>
+    <p *ngIf="user.email">
+      Current token email: <strong>{{ user.email }}</strong>
+    </p>
+    <p *ngIf="!user.email" class="Subtitle">
+      No email is linked to your account yet. Add an email to receive a confirmation link (required before booking).
+    </p>
+
+    <form class="EmailForm" *ngIf="!user.email" (ngSubmit)="submitEmail()">
+      <input
+        type="email"
+        name="newEmail"
+        [ngModel]="newEmail()"
+        (ngModelChange)="newEmail.set($event)"
+        placeholder="you@example.com"
+        required
+      />
+      <button type="submit" [disabled]="isUpdatingEmail()">
+        {{ isUpdatingEmail() ? 'Sending…' : 'Send Confirmation Email' }}
+      </button>
+    </form>
+
+    <p class="SuccessMsg" *ngIf="emailStatusMessage()">{{ emailStatusMessage() }}</p>
+    <p class="ErrorMsg" *ngIf="emailErrorMessage()" role="alert">{{ emailErrorMessage() }}</p>
+  </section>
+</main>

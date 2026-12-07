@@ -1,0 +1,161 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(to left, #d3e0d9, #70afd3);
+}
+
+main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.RegisterCard {
+  display: flex;
+  justify-content: space-between;
+  width: min(1050px, 100%);
+  border-radius: 30px;
+  background-color: #2E6F95;
+  box-shadow: rgba(0, 0, 0, 0.25) 20px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+  overflow: hidden;
+}
+
+.FormColumn {
+  flex: 1;
+  padding: 28px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.HeaderBlock {
+  text-align: center;
+
+  h1 {
+    margin: 0;
+    color: #fff;
+    font-size: 36px;
+    text-shadow: -2px 2px 4px rgba(0, 0, 0, 0.4);
+  }
+
+  a {
+    display: inline-block;
+    margin-top: 6px;
+    color: #0e2136;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.RegisterForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.Row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.Field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  label {
+    color: #1B2A41;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  input {
+    height: 36px;
+    border-radius: 999px;
+    border: none;
+    padding: 0 14px;
+    font-size: 13px;
+    box-shadow: inset 0px 0px 12px 2px rgba(0, 0, 0, 0.25);
+
+    &:focus {
+      outline: 2px solid #F3EEE3;
+    }
+  }
+}
+
+.AliasHint {
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(243, 238, 227, 0.85);
+  color: #1B2A41;
+  font-size: 12px;
+}
+
+.PasswordRules {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+  color: #ffe2e2;
+
+  .valid {
+    color: #c5f7d8;
+  }
+}
+
+.FieldError,
+.FormError {
+  margin: 2px 0 0;
+  color: #ffe2e2;
+  font-size: 12px;
+}
+
+.FormError {
+  text-align: center;
+  background: rgba(118, 45, 45, 0.55);
+  padding: 8px;
+  border-radius: 8px;
+}
+
+button {
+  margin-top: 6px;
+  align-self: center;
+  width: 60%;
+  height: 38px;
+  border: none;
+  border-radius: 999px;
+  background-color: #7fbadb;
+  outline: 2px solid #7fbadb;
+  outline-offset: 3px;
+  font-weight: 700;
+  color: #142B44;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: wait;
+  }
+}
+
+.RegisterImage {
+  width: 360px;
+  object-fit: cover;
+}
+
+@media only screen and (max-width: 820px) {
+  .RegisterImage {
+    display: none;
+  }
+
+  .Row {
+    grid-template-columns: 1fr;
+  }
+}

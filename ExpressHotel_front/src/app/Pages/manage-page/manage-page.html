@@ -1,0 +1,81 @@
+<app-header (hotelSelected)="onHotelPicked($event)"></app-header>
+
+<main class="ManageContainer">
+  <h1>Hotel & Room Management</h1>
+  <p class="Hint">Tip: Use the hotel search bar above to auto-fill a Hotel ID.</p>
+
+  <p class="SuccessMsg" *ngIf="statusMessage()">{{ statusMessage() }}</p>
+  <p class="ErrorMsg" *ngIf="errorMessage()" role="alert">{{ errorMessage() }}</p>
+
+  <div class="Grid" *ngIf="isAdmin()">
+    <section class="Panel">
+      <h2>Create Hotel (Admin)</h2>
+      <form (ngSubmit)="createHotel()">
+        <input type="text" name="newHotelName" [ngModel]="newHotelName()" (ngModelChange)="newHotelName.set($event)" placeholder="Hotel Name" required />
+        <input type="number" name="newHotelRating" [ngModel]="newHotelRating()" (ngModelChange)="newHotelRating.set($event)" min="1" max="5" placeholder="Rating (1-5)" required />
+        <input type="text" name="newHotelCountry" [ngModel]="newHotelCountry()" (ngModelChange)="newHotelCountry.set($event)" placeholder="Country" required />
+        <input type="text" name="newHotelCity" [ngModel]="newHotelCity()" (ngModelChange)="newHotelCity.set($event)" placeholder="City" required />
+        <input type="text" name="newHotelAddress" [ngModel]="newHotelAddress()" (ngModelChange)="newHotelAddress.set($event)" placeholder="Address" required />
+        <button type="submit">Create Hotel</button>
+      </form>
+    </section>
+
+    <section class="Panel">
+      <h2>Update Hotel (Admin)</h2>
+      <form (ngSubmit)="updateHotel()">
+        <input type="text" name="editHotelId" [ngModel]="editHotelId()" (ngModelChange)="editHotelId.set($event)" placeholder="Hotel ID (GUID)" required />
+        <input type="text" name="editHotelName" [ngModel]="editHotelName()" (ngModelChange)="editHotelName.set($event)" placeholder="New Name" required />
+        <input type="number" name="editHotelRating" [ngModel]="editHotelRating()" (ngModelChange)="editHotelRating.set($event)" min="1" max="5" placeholder="Rating (1-5)" required />
+        <input type="text" name="editHotelAddress" [ngModel]="editHotelAddress()" (ngModelChange)="editHotelAddress.set($event)" placeholder="New Address" required />
+        <button type="submit">Update Hotel</button>
+      </form>
+    </section>
+
+    <section class="Panel">
+      <h2>Assign Manager to Hotel (Admin)</h2>
+      <form (ngSubmit)="assignManager()">
+        <input type="text" name="assignHotelId" [ngModel]="assignHotelId()" (ngModelChange)="assignHotelId.set($event)" placeholder="Hotel ID (GUID)" required />
+        <input type="text" name="assignManagerUserId" [ngModel]="assignManagerUserId()" (ngModelChange)="assignManagerUserId.set($event)" placeholder="Manager User ID" required />
+        <button type="submit">Assign Manager</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="Grid" *ngIf="isManager()">
+    <section class="Panel">
+      <h2>Manage Hotel Rooms (Manager)</h2>
+      <div class="InlineRow">
+        <input type="text" [ngModel]="manageHotelId()" (ngModelChange)="manageHotelId.set($event)" placeholder="Hotel ID (GUID)" />
+        <button type="button" (click)="loadHotelRooms()">Load Rooms</button>
+      </div>
+
+      <form class="SubForm" (ngSubmit)="createRoom()">
+        <h3>Add Room</h3>
+        <input type="text" name="newRoomName" [ngModel]="newRoomName()" (ngModelChange)="newRoomName.set($event)" placeholder="Room Name / Number" required />
+        <input type="number" name="newRoomPrice" [ngModel]="newRoomPrice()" (ngModelChange)="newRoomPrice.set($event)" min="1" placeholder="Price" required />
+        <button type="submit">Create Room</button>
+      </form>
+
+      <form class="SubForm" *ngIf="updateRoomId()" (ngSubmit)="updateRoom()">
+        <h3>Update Room ({{ updateRoomId().slice(0, 8) }})</h3>
+        <input type="text" name="updateRoomName" [ngModel]="updateRoomName()" (ngModelChange)="updateRoomName.set($event)" placeholder="New Room Name (optional)" />
+        <input type="number" name="updateRoomPrice" [ngModel]="updateRoomPrice()" (ngModelChange)="updateRoomPrice.set($event)" min="1" placeholder="New Price" />
+        <button type="submit">Save Room</button>
+      </form>
+    </section>
+
+    <section class="Panel">
+      <h2>Rooms in Selected Hotel</h2>
+      <p *ngIf="hotelRooms().length === 0">No rooms loaded yet.</p>
+      <ul class="RoomList">
+        <li *ngFor="let room of hotelRooms()">
+          <span>#{{ room.id.slice(0, 8) }} — {{ roomPrice(room) | currency }}</span>
+          <div class="InlineRow">
+            <button type="button" (click)="prepareRoomUpdate(room)">Edit</button>
+            <button type="button" class="DangerBtn" (click)="deleteRoom(room.id)">Delete</button>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </div>
+</main>

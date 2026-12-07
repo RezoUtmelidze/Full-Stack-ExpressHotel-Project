@@ -1,0 +1,58 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f3eee3;
+}
+
+.InfoPage {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 16px;
+  color: #1b2a41;
+}
+
+.InfoCard {
+  padding: 28px;
+  border: 1px solid #b08d57;
+  border-radius: 14px;
+  background: #e8dcc4;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+.ContactForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+input,
+textarea {
+  padding: 10px 12px;
+  border: 1px solid #5a6b7d;
+  border-radius: 8px;
+  font-family: inherit;
+}
+
+button {
+  align-self: flex-start;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #2e6f95;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.SentBanner {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #d7f0df;
+  color: #174d31;
+  font-weight: 600;
+}

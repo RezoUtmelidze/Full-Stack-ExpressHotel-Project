@@ -1,0 +1,99 @@
+<main>
+  <div class="RegisterCard">
+    <section class="FormColumn">
+      <div class="HeaderBlock">
+        <h1>Create Account</h1>
+        <a routerLink="/login">I already have an account</a>
+      </div>
+
+      <form class="RegisterForm" (ngSubmit)="onRegister()" novalidate>
+        <div class="Row">
+          <div class="Field">
+            <label for="firstName">First Name</label>
+            <input id="firstName" name="firstName" type="text" maxlength="50" [(ngModel)]="firstName" required />
+            <p class="FieldError" *ngIf="hasSubmitted && (!firstName.trim() || firstName.trim().length > 50)">Required (max 50 characters)</p>
+          </div>
+          <div class="Field">
+            <label for="lastName">Last Name</label>
+            <input id="lastName" name="lastName" type="text" maxlength="255" [(ngModel)]="lastName" required />
+            <p class="FieldError" *ngIf="hasSubmitted && (!lastName.trim() || lastName.trim().length > 255)">Required (max 255 characters)</p>
+          </div>
+        </div>
+
+        <p class="AliasHint" *ngIf="generatedAlias">
+          Your login alias will be: <strong>{{ generatedAlias }}</strong>
+        </p>
+
+        <div class="Row">
+          <div class="Field">
+            <label for="personalNumber">Personal Number</label>
+            <input
+              id="personalNumber"
+              name="personalNumber"
+              type="text"
+              maxlength="11"
+              [(ngModel)]="personalNumber"
+              required
+            />
+            <p class="FieldError" *ngIf="hasSubmitted && (!personalNumber.trim() || personalNumber.trim().length > 11)">
+              Required (max 11 characters)
+            </p>
+          </div>
+          <div class="Field">
+            <label for="phoneNumber">Phone Number</label>
+            <input id="phoneNumber" name="phoneNumber" type="tel" maxlength="20" [(ngModel)]="phoneNumber" required />
+            <p class="FieldError" *ngIf="hasSubmitted && (!phoneNumber.trim() || phoneNumber.trim().length > 20)">
+              Required (max 20 characters)
+            </p>
+          </div>
+        </div>
+
+        <div class="Field">
+          <label for="email">Email (required for login and booking confirmation)</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            [(ngModel)]="email"
+            placeholder="you@example.com"
+            required
+          />
+          <p class="FieldError" *ngIf="hasSubmitted && !isEmailValid">Enter a valid email address.</p>
+        </div>
+
+        <div class="Row">
+          <div class="Field">
+            <label for="regPassword">Password</label>
+            <input id="regPassword" name="password" type="password" [(ngModel)]="password" required />
+          </div>
+          <div class="Field">
+            <label for="confirmPassword">Confirm Password</label>
+            <input
+              id="confirmPassword"
+              name="confirmPassword"
+              type="password"
+              [(ngModel)]="confirmPassword"
+              required
+            />
+            <p class="FieldError" *ngIf="hasSubmitted && password !== confirmPassword">
+              Passwords do not match
+            </p>
+          </div>
+        </div>
+
+        <ul class="PasswordRules" *ngIf="password.length > 0 || hasSubmitted">
+          <li *ngFor="let rule of passwordRules" [class.valid]="rule.valid">
+            {{ rule.valid ? '✓' : '•' }} {{ rule.label }}
+          </li>
+        </ul>
+
+        <p class="FormError" *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
+
+        <button type="submit" [disabled]="isSubmitting">
+          {{ isSubmitting ? 'Creating account…' : 'Register' }}
+        </button>
+      </form>
+    </section>
+    <img src="assets/images/HotelPhoto.png" alt="Hotel hallway" class="RegisterImage" />
+  </div>
+</main>

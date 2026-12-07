@@ -1,0 +1,23 @@
+body {
+    margin: 0;
+    font-family: sans-serif;
+}
+
+.NightsStepper {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.StepperLabel {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ShortfallText {
+    color: #762d2d;
+}
+
+.TopUpButtons .ExactShortfallBtn {
+    background: #174d31 !important;
+}

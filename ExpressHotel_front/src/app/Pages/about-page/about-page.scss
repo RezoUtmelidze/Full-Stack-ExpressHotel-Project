@@ -1,0 +1,35 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f3eee3;
+}
+
+.InfoPage {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 32px 16px;
+  color: #1b2a41;
+}
+
+.InfoCard {
+  padding: 28px;
+  border: 1px solid #b08d57;
+  border-radius: 14px;
+  background: #e8dcc4;
+  line-height: 1.6;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+.CtaLink {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: #2e6f95;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}

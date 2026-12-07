@@ -1,0 +1,16 @@
+<app-header></app-header>
+<main class="InfoPage">
+  <section class="InfoCard">
+    <h1>Contact Us</h1>
+    <p>Questions about a booking or partnering your property with Express Hotel? Send us a message.</p>
+    <form (ngSubmit)="sendMessage()" class="ContactForm">
+      <input type="text" name="name" [(ngModel)]="name" placeholder="Your Name" required />
+      <input type="email" name="email" [(ngModel)]="email" placeholder="Your Email" required />
+      <textarea name="message" [(ngModel)]="message" rows="4" placeholder="How can we help?" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+    <p class="SentBanner" *ngIf="sent">
+      Thank you, {{ sentName }}! Your message has been received.
+    </p>
+  </section>
+</main>

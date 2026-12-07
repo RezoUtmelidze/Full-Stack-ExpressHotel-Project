@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ExpressHotel.API/ExpressHotel.API.csproj" Id="778a7feb-1337-438f-9647-fb9562715a85" />
+  <Project Path="ExpressHotel.Application/ExpressHotel.Application.csproj" Id="720fdac6-7ca7-4e68-8923-e53d232947f7" />
+  <Project Path="ExpressHotel.Domain/ExpressHotel.Domain.csproj" />
+  <Project Path="ExpressHotel.Infrastructure/ExpressHotel.Infrastructure.csproj" Id="5feb4fd6-f0db-46a2-8dc7-4eaf06787514" />
+</Solution>

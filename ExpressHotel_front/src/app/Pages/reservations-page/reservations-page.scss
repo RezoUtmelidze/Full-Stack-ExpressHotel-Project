@@ -1,0 +1,180 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #F3EEE3;
+}
+
+.PageContainer {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: #1B2A41;
+}
+
+.Card {
+  background: #E8DCC4;
+  border: 1px solid #B08D57;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.HeaderRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+
+  h1 {
+    margin: 0 0 4px;
+  }
+}
+
+.Subtitle {
+  margin: 0;
+  color: #38475a;
+}
+
+.Actions {
+  display: flex;
+  gap: 10px;
+}
+
+.PrimaryLink {
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #2E6F95;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.SecondaryBtn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #38475a;
+  background: #F3EEE3;
+  color: #1B2A41;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.BookingsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.BookingItem {
+  background: #F3EEE3;
+  border: 1px solid #B08D57;
+  border-radius: 10px;
+  padding: 14px;
+
+  p {
+    margin: 6px 0;
+    font-size: 14px;
+  }
+}
+
+.BookingTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+
+  h2 {
+    margin: 0;
+    font-size: 18px;
+  }
+}
+
+.Badge {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #5A6B7D;
+  color: #fff;
+  font-size: 12px;
+}
+
+.Timestamp {
+  font-size: 12px !important;
+  color: #5A6B7D;
+}
+
+.EmailForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+
+  input {
+    flex: 1;
+    min-width: 220px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #38475a;
+  }
+
+  button {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    background: #2E6F95;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+  }
+}
+
+.WalletForm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 150px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  input {
+    padding: 8px 12px;
+    border: 1px solid #38475a;
+    border-radius: 8px;
+  }
+
+  button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    background: #2E6F95;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+}
+
+.SuccessMsg {
+  color: #174d31;
+  font-weight: 600;
+}
+
+.ErrorMsg {
+  color: #762d2d;
+  font-weight: 600;
+}

@@ -1,0 +1,447 @@
+<app-header (hotelSelected)="onHotelSelected($event)"></app-header>
+
+<main class="main-content">
+  <button
+    class="FilterToggle"
+    type="button"
+    [attr.aria-expanded]="isFiltersOpen()"
+    aria-controls="room-filters"
+    (click)="toggleFilters()"
+  >
+    {{ isFiltersOpen() ? 'Hide filters' : 'Show filters' }}
+  </button>
+
+  <aside id="room-filters" class="Filters" [class.open]="isFiltersOpen()" aria-label="Room filters">
+    <div class="Budget">
+      <h2>Your budget (per night)</h2>
+      <div class="dual-slider">
+        <input
+          type="range"
+          [min]="minPrice"
+          [max]="maxPrice"
+          [value]="minBudget()"
+          (input)="onMinChange($event)"
+          class="MinSlider"
+          step="10"
+          aria-label="Minimum nightly price"
+        />
+        <input
+          type="range"
+          [min]="minPrice"
+          [max]="maxPrice"
+          [value]="maxBudget()"
+          (input)="onMaxChange($event)"
+          class="MaxSlider"
+          step="10"
+          aria-label="Maximum nightly price"
+        />
+        <div class="Slider-Track"></div>
+      </div>
+      <div class="manual-inputs">
+        <input
+          type="number"
+          [value]="minBudget()"
+          (input)="onMinChange($event)"
+          class="MinInput"
+          step="10"
+          aria-label="Minimum nightly price"
+        />
+        <div></div>
+        <input
+          type="number"
+          [value]="maxBudget()"
+          (input)="onMaxChange($event)"
+          class="MaxInput"
+          step="10"
+          aria-label="Maximum nightly price"
+        />
+      </div>
+    </div>
+
+    <div class="OtherFilters">
+      <h2>Other Filters</h2>
+      <div class="FilterOptions">
+        <label class="CheckboxLabel">
+          <input
+            type="checkbox"
+            [ngModel]="onlyAvailable()"
+            (ngModelChange)="onlyAvailable.set($event)"
+          />
+          Available now
+        </label>
+
+        <ng-container *ngIf="!selectedHotel()">
+          <label class="StackLabel">
+            Hotel Rating
+            <select [ngModel]="hotelRating()" (ngModelChange)="hotelRating.set($event)">
+              <option [ngValue]="null">Any rating</option>
+              <option [ngValue]="5">5 Stars</option>
+              <option [ngValue]="4">4 Stars</option>
+              <option [ngValue]="3">3 Stars</option>
+              <option [ngValue]="2">2 Stars</option>
+              <option [ngValue]="1">1 Star</option>
+            </select>
+          </label>
+
+          <label class="StackLabel">
+            Country
+            <input
+              type="text"
+              [ngModel]="filterCountry()"
+              (ngModelChange)="filterCountry.set($event)"
+              placeholder="e.g. Georgia"
+            />
+          </label>
+
+          <label class="StackLabel">
+            City
+            <input
+              type="text"
+              [ngModel]="filterCity()"
+              (ngModelChange)="filterCity.set($event)"
+              placeholder="e.g. Batumi"
+            />
+          </label>
+
+          <label class="StackLabel">
+            Address
+            <input
+              type="text"
+              [ngModel]="filterAddress()"
+              (ngModelChange)="filterAddress.set($event)"
+              placeholder="Street / area"
+            />
+          </label>
+        </ng-container>
+
+        <label class="StackLabel">
+          Sort By
+          <select [ngModel]="sortBy()" (ngModelChange)="sortBy.set($event)">
+            <option value="id">Default</option>
+            <option value="price">Price</option>
+          </select>
+        </label>
+
+        <label class="CheckboxLabel">
+          <input
+            type="checkbox"
+            [ngModel]="ascending()"
+            (ngModelChange)="ascending.set($event)"
+          />
+          Ascending order
+        </label>
+
+        <div class="FilterActions">
+          <button type="button" class="ApplyBtn" (click)="applyFilters()">Apply</button>
+          <button type="button" class="ResetBtn" (click)="resetFilters()">Reset</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <section class="RoomResults" aria-live="polite">
+    <div class="HotelBanner" *ngIf="selectedHotel() as hotel">
+      <div>
+        <h1>{{ hotel.name || 'Unnamed hotel' }}</h1>
+        <p>
+          {{ hotel.country }}, {{ hotel.city }}, {{ hotel.address }}
+          <span *ngIf="hotel.rating !== null"> · {{ hotel.rating }} ★</span>
+        </p>
+      </div>
+      <button type="button" class="SecondaryBtn" (click)="clearHotelSelection()">
+        Browse All Rooms
+      </button>
+    </div>
+
+    <h1 *ngIf="!selectedHotel()">Available Rooms</h1>
+
+    <div class="BookingBar">
+      <div class="DateInputs">
+        <label>
+          Check-in
+          <input
+            type="date"
+            [ngModel]="checkInDate()"
+            (ngModelChange)="onCheckInChange($event)"
+            [min]="minCheckInDate"
+          />
+        </label>
+        <label>
+          Check-out
+          <input
+            type="date"
+            [ngModel]="checkOutDate()"
+            (ngModelChange)="checkOutDate.set($event)"
+            [min]="minCheckOutDate"
+          />
+        </label>
+        <div class="NightsStepper">
+          <span class="StepperLabel">Nights</span>
+          <div class="StepperControls RoomCardActions">
+            <button
+              type="button"
+              class="SecondaryBtn"
+              [disabled]="nightsCount() <= 1"
+              (click)="adjustNights(-1)"
+              aria-label="Decrease nights"
+            >
+              −
+            </button>
+            <strong>{{ nightsCount() }}</strong>
+            <button
+              type="button"
+              class="SecondaryBtn"
+              (click)="adjustNights(1)"
+              aria-label="Increase nights"
+            >
+              +
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="BookingSummary">
+        <span class="WalletPill" *ngIf="walletBalance() !== null">
+          Wallet: <strong>{{ walletBalance() | currency }}</strong>
+        </span>
+        <a
+          class="WalletPill WalletActionPill"
+          *ngIf="walletNeedsEmailConfirmation()"
+          routerLink="/confirm-email"
+        >
+          Confirm email to activate wallet
+        </a>
+        <span *ngIf="isLoadingBalance()">Loading wallet…</span>
+        <span>
+          <strong>{{ selectedCount() }}</strong> room(s)
+          <ng-container *ngIf="nightsCount() > 0">
+            · {{ nightsCount() }} night(s) · Total:
+            <strong>{{ stayTotal() | currency }}</strong>
+          </ng-container>
+        </span>
+        <button
+          *ngIf="selectedCount() > 0"
+          type="button"
+          class="SecondaryBtn"
+          (click)="clearSelection()"
+        >
+          Clear
+        </button>
+        <button
+          type="button"
+          class="ReserveBtn"
+          [disabled]="selectedCount() === 0"
+          (click)="openBookingReview()"
+        >
+          Review &amp; Book
+        </button>
+      </div>
+    </div>
+
+    <p class="RoomSearchError" *ngIf="balanceError() && !isBookingReviewOpen()" role="alert">
+      {{ balanceError() }}
+    </p>
+    <div class="ReceiptCard" *ngIf="lastConfirmedBooking() as booking">
+      <div class="ReceiptHeader">
+        <div>
+          <h2>Reservation Confirmed</h2>
+          <p>Booking Reference: <code>{{ booking.id.slice(0, 8).toUpperCase() }}</code></p>
+        </div>
+        <button type="button" class="SecondaryBtn" (click)="dismissConfirmation()">Dismiss</button>
+      </div>
+      <p>
+        <strong>{{ booking.hotelName }}</strong> · {{ booking.roomIds.length }} room(s) ·
+        {{ booking.checkInDate }} to {{ booking.checkOutDate }} ({{ booking.nights }} night(s))
+      </p>
+      <p>
+        Stay Total: <strong>{{ booking.estimatedTotal | currency }}</strong>
+      </p>
+      <p class="RoomSearchError" *ngIf="receiptHistoryWarning()" role="status">
+        {{ receiptHistoryWarning() }}
+      </p>
+      <a routerLink="/reservations">View My Reservations</a>
+    </div>
+    <p class="RoomSearchError" *ngIf="bookingError() && !isBookingReviewOpen()" role="alert">
+      {{ bookingError() }}
+      <ng-container *ngIf="needsEmailConfirmation()">
+        <a routerLink="/confirm-email">Confirm Email</a> ·
+        <a routerLink="/reservations">Manage Email</a>
+      </ng-container>
+    </p>
+
+    <p *ngIf="isLoadingRooms()">Loading rooms...</p>
+    <p class="RoomSearchError" *ngIf="roomSearchError()" role="alert">{{ roomSearchError() }}</p>
+    <p *ngIf="!isLoadingRooms() && !roomSearchError() && rooms().length === 0">
+      No rooms found matching your criteria.
+    </p>
+
+    <div class="RoomGrid">
+      <article
+        class="RoomCard"
+        *ngFor="let room of rooms()"
+        [class.selected]="isRoomSelected(room.id)"
+      >
+        <div class="RoomCardTop">
+          <h2>Room #{{ room.id.slice(0, 6).toUpperCase() }}</h2>
+          <span class="PriceTag">{{ roomPrice(room) | currency }} / night</span>
+        </div>
+
+        <p class="HotelMeta" *ngIf="room.hotel">
+          {{ room.hotel.name }} ({{ room.hotel.city }})
+        </p>
+
+        <div class="RoomCardActions">
+          <button
+            type="button"
+            class="SelectBtn"
+            [class.active]="isRoomSelected(room.id)"
+            (click)="toggleRoomSelection(room)"
+          >
+            {{ isRoomSelected(room.id) ? 'Selected ✓' : 'Select' }}
+          </button>
+          <button type="button" class="DetailsBtn" (click)="inspectRoom(room)">Details</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="Pagination" *ngIf="!selectedHotel() && totalPages() > 1">
+      <button type="button" [disabled]="pageNumber() <= 1" (click)="changePage(pageNumber() - 1)">
+        Previous
+      </button>
+      <span>Page {{ pageNumber() }} of {{ totalPages() }} ({{ totalCount() }} total)</span>
+      <button
+        type="button"
+        [disabled]="pageNumber() >= totalPages()"
+        (click)="changePage(pageNumber() + 1)"
+      >
+        Next
+      </button>
+    </div>
+  </section>
+</main>
+
+<div class="ModalBackdrop" *ngIf="isBookingReviewOpen()" (click)="closeBookingReview()">
+  <section class="ModalCard BookingModal" role="dialog" aria-modal="true" aria-labelledby="booking-title" (click)="$event.stopPropagation()">
+    <button type="button" class="CloseModal" (click)="closeBookingReview()" aria-label="Close">×</button>
+    <h2 id="booking-title">Review Your Booking</h2>
+    <p><strong>Hotel:</strong> {{ selectedHotelName() }}</p>
+
+    <div class="CheckoutDates">
+      <div><strong>Check-in:</strong> {{ checkInDate() }}</div>
+      <div><strong>Check-out:</strong> {{ checkOutDate() }}</div>
+      <div><strong>Stay:</strong> {{ nightsCount() }} night(s)</div>
+    </div>
+
+    <ul class="SelectedRoomList">
+      <li *ngFor="let room of selectedRooms()">
+        <span>Room #{{ room.id.slice(0, 8).toUpperCase() }}</span>
+        <span>{{ roomPrice(room) | currency }} / night</span>
+        <button type="button" class="RemoveRoomBtn" (click)="removeSelectedRoom(room.id)">Remove</button>
+      </li>
+    </ul>
+
+    <div class="TotalsBox">
+      <div>Nightly Subtotal: <strong>{{ nightlyTotal() | currency }}</strong></div>
+      <div>Stay Total ({{ nightsCount() }} night(s)): <strong>{{ stayTotal() | currency }}</strong></div>
+      <div
+        *ngIf="remainingBalance() !== null"
+        [class.ShortfallText]="isOverWalletBalance()"
+        [class.RoomSearchError]="isOverWalletBalance()"
+      >
+        <ng-container *ngIf="!isOverWalletBalance()">
+          Wallet after check: <strong>{{ remainingBalance() | currency }}</strong>
+        </ng-container>
+        <ng-container *ngIf="isOverWalletBalance()">
+          Insufficient wallet balance (short by <strong>{{ shortfallAmount() | currency }}</strong>)
+        </ng-container>
+      </div>
+    </div>
+
+    <div class="WalletTopUpBox">
+      <p>
+        <strong>Wallet Balance:</strong>
+        {{ walletBalance() === null
+          ? (walletNeedsEmailConfirmation() ? 'Confirm email to view' : 'Unavailable')
+          : (walletBalance() | currency) }}
+      </p>
+      <p *ngIf="isLoadingBalance()">Refreshing wallet…</p>
+      <p class="RoomSearchError" *ngIf="balanceError()" role="alert">
+        {{ balanceError() }}
+      </p>
+      <div class="TopUpButtons">
+        <button
+          *ngIf="isOverWalletBalance()"
+          type="button"
+          class="ExactShortfallBtn"
+          [disabled]="isToppingUp()"
+          (click)="topUpWallet(shortfallAmount())"
+        >
+          Add Exact Shortfall (+{{ shortfallAmount() | currency }})
+        </button>
+        <button type="button" [disabled]="isToppingUp()" (click)="topUpWallet(100)">+$100</button>
+        <button type="button" [disabled]="isToppingUp()" (click)="topUpWallet(500)">+$500</button>
+        <button type="button" [disabled]="isToppingUp()" (click)="topUpWallet(1000)">+$1000</button>
+      </div>
+      <label class="CustomTopUp">
+        Custom amount
+        <input
+          type="number"
+          min="0.01"
+          step="0.01"
+          [ngModel]="topUpAmount()"
+          (ngModelChange)="topUpAmount.set($event)"
+        />
+        <button type="button" [disabled]="isToppingUp()" (click)="topUpWallet(topUpAmount())">
+          {{ isToppingUp() ? 'Adding…' : 'Add Funds' }}
+        </button>
+      </label>
+      <p class="BookingSuccess" *ngIf="topUpMessage()">{{ topUpMessage() }}</p>
+      <p class="RoomSearchError" *ngIf="bookingError()" role="alert">
+        {{ bookingError() }}
+        <ng-container *ngIf="needsEmailConfirmation() || walletNeedsEmailConfirmation()">
+          <a routerLink="/confirm-email">Confirm Email</a> ·
+          <a routerLink="/reservations">Manage Email</a>
+        </ng-container>
+      </p>
+      <p *ngIf="isInsufficientBalance()">
+        Add funds above, then retry the reservation.
+      </p>
+    </div>
+
+    <div class="ModalActions">
+      <button type="button" class="SecondaryBtn" (click)="closeBookingReview()">Cancel</button>
+      <button
+        type="button"
+        class="ReserveBtn"
+        [disabled]="isBooking() || isToppingUp() || nightsCount() <= 0 || selectedCount() === 0 || isOverWalletBalance()"
+        (click)="bookSelectedRooms()"
+      >
+        {{ isBooking() ? 'Booking…' : 'Confirm Reservation' }}
+      </button>
+    </div>
+  </section>
+</div>
+
+<div class="ModalBackdrop" *ngIf="inspectedRoom() as room" (click)="closeInspect()">
+  <div class="ModalCard" (click)="$event.stopPropagation()">
+    <button type="button" class="CloseModal" (click)="closeInspect()" aria-label="Close">×</button>
+    <h2>Room #{{ room.id.slice(0, 8).toUpperCase() }}</h2>
+    <p *ngIf="isLoadingDetail()">Loading details...</p>
+    <p class="RoomSearchError" *ngIf="roomDetailError()" role="alert">{{ roomDetailError() }}</p>
+    <p><strong>Nightly Rate:</strong> {{ roomPrice(room) | currency }}</p>
+    <p *ngIf="room.hotel">
+      <strong>Hotel:</strong> {{ room.hotel.name }} — {{ room.hotel.city }},
+      {{ room.hotel.country }}
+    </p>
+    <p class="MutedId">Room ID: {{ room.id }}</p>
+    <div class="ModalActions">
+      <button
+        type="button"
+        class="ReserveBtn"
+        (click)="toggleRoomSelection(room); closeInspect()"
+      >
+        {{ isRoomSelected(room.id) ? 'Remove from Selection' : 'Select for Booking' }}
+      </button>
+    </div>
+  </div>
+</div>

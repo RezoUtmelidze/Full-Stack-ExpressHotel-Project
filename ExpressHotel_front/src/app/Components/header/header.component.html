@@ -1,0 +1,97 @@
+<div class="Header">
+  <nav class="LogoAndSearch">
+    <img src="assets/images/logo.png" alt="Express Hotel" class="Logo" routerLink="/" />
+    <div class="Search" *ngIf="session()">
+      <img src="assets/images/searchIcon.png" alt="" />
+      <div class="SearchInputContainer">
+        <input
+          type="text"
+          placeholder="Country, city, address"
+          class="SearchBar"
+          [value]="SearchText()"
+          autocomplete="off"
+          aria-label="Search hotels by location"
+          aria-haspopup="listbox"
+          [attr.aria-expanded]="IsSearchOpen()"
+          (focus)="onSearchFocus($event)"
+          (keydown.escape)="closeSearchResults()"
+          (input)="onSearchChange($event)"
+        />
+        <button
+          *ngIf="SearchText()"
+          type="button"
+          class="ClearSearch"
+          aria-label="Clear hotel search"
+          (click)="clearSearch()"
+        >
+          ×
+        </button>
+        <div
+          class="SearchResults"
+          *ngIf="IsSearchOpen()"
+          role="listbox"
+          aria-label="Hotel search results"
+        >
+          <p class="SearchStatus" *ngIf="IsSearching()">Searching hotels...</p>
+          <p class="SearchStatus" *ngIf="!IsSearching() && SearchErrorMessage()">
+            {{ SearchErrorMessage() }}
+          </p>
+          <button
+            type="button"
+            class="SearchResult"
+            role="option"
+            *ngFor="let hotel of SearchedHotels()"
+            (click)="selectHotel(hotel)"
+          >
+            <strong>{{ hotel.name || 'Unnamed hotel' }}</strong>
+            <span>{{ hotel.country }}, {{ hotel.city }}, {{ hotel.address }}</span>
+            <span *ngIf="hotel.rating !== null">Rating: {{ hotel.rating }} ★</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <nav class="Navigation">
+    <div class="NavigationLinks" [class.open]="isDropdownOpen()">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="isDropdownOpen.set(false)">Home</a>
+      <a *ngIf="session()" routerLink="/reservations" routerLinkActive="active" (click)="isDropdownOpen.set(false)">Reservations</a>
+      <a *ngIf="canManage()" routerLink="/manage" routerLinkActive="active" (click)="isDropdownOpen.set(false)">Manage</a>
+      <a routerLink="/about" routerLinkActive="active" (click)="isDropdownOpen.set(false)">About Us</a>
+      <a routerLink="/contact" routerLinkActive="active" (click)="isDropdownOpen.set(false)">Contact Us</a>
+    </div>
+
+    <img
+      src="assets/images/dropdown.png"
+      alt="Menu"
+      class="Dropdown"
+      (click)="toggleDropdown()"
+    />
+
+    <div class="ProfileWrapper" *ngIf="session() as user; else loginLink">
+      <button
+        type="button"
+        class="Profile"
+        aria-label="Account menu"
+        [attr.aria-expanded]="isProfileMenuOpen()"
+        (click)="toggleProfileMenu()"
+      >
+        <span>{{ user.initials }}</span>
+      </button>
+
+      <div class="ProfileMenu" *ngIf="isProfileMenuOpen()">
+        <div class="ProfileSummary">
+          <strong>{{ user.email || 'Signed in' }}</strong>
+          <small *ngIf="user.roles.length > 0">Role: {{ user.roles.join(', ') }}</small>
+        </div>
+        <a routerLink="/reservations" (click)="isProfileMenuOpen.set(false)">My Reservations</a>
+        <a *ngIf="canManage()" routerLink="/manage" (click)="isProfileMenuOpen.set(false)">Hotel & Room Management</a>
+        <button type="button" class="LogoutBtn" (click)="logout()">Log out</button>
+      </div>
+    </div>
+
+    <ng-template #loginLink>
+      <a class="SignInLink" routerLink="/login">Sign in</a>
+    </ng-template>
+  </nav>
+</div>

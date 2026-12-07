@@ -1,0 +1,56 @@
+<main>
+  <div class="LoginCard">
+    <nav>
+      <div>
+        <h1>Log-in</h1>
+        <h5 routerLink="/register">I don't have an account</h5>
+      </div>
+      <form class="LoginForm" (submit)="OnLogin($event)" novalidate>
+        <div>
+          <h4><label for="alias">Alias (FirstNameLastName)</label></h4>
+          <input
+            id="alias"
+            type="text"
+            placeholder="e.g. JohnDoe"
+            class="UsernameInput"
+            autocomplete="username"
+            [value]="Alias"
+            (input)="OnAliasChange($event)"
+            [attr.aria-invalid]="HasSubmitted && !Alias.trim()"
+          />
+          <p class="FieldError" *ngIf="HasSubmitted && !Alias.trim()">Enter your alias.</p>
+        </div>
+        <div>
+          <h4><label for="password">Password</label></h4>
+          <input
+            id="password"
+            type="password"
+            placeholder="Password"
+            class="PasswordInput"
+            autocomplete="current-password"
+            [value]="Password"
+            (input)="OnPasswordChange($event)"
+            [class.invalid]="Password.length > 0 && !IsPasswordValid"
+            [attr.aria-invalid]="Password.length > 0 && !IsPasswordValid"
+          />
+          <ul
+            *ngIf="HasSubmitted"
+            class="PasswordRules"
+            aria-label="Password requirements"
+            aria-live="polite"
+          >
+            <li *ngFor="let rule of PasswordRules" [class.valid]="rule.valid">
+              <span aria-hidden="true">{{ rule.valid ? '✓' : '•' }}</span> {{ rule.label }}
+            </li>
+          </ul>
+        </div>
+        <p class="LoginSuccess" *ngIf="SuccessMessage">{{ SuccessMessage }}</p>
+        <p class="LoginError" role="alert" *ngIf="ErrorMessage">{{ ErrorMessage }}</p>
+        <button class="LoginButton" type="submit" [disabled]="IsSubmitting">
+          {{ IsSubmitting ? 'Signing in…' : 'Log-in' }}
+        </button>
+      </form>
+    </nav>
+    <img src="assets/images/HotelPhoto.png" alt="Login Image" class="LoginImage" />
+  </div>
+</main>
